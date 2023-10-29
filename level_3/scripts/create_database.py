@@ -15,6 +15,7 @@ import models.sessions
 import models.testoutput
 import models.testset
 import models.user
+import models.docs
 from sqlalchemy import create_engine, text
 import psycopg2
 from dotenv import load_dotenv
