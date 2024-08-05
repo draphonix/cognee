@@ -8,7 +8,7 @@ from .PipelineTask import PipelineTask
 class Task(Base):
     __tablename__ = "tasks"
 
-    id = Column(UUID, primary_key = True, default = uuid4)
+    id = Column(UUID(as_uuid = True), primary_key = True, default = uuid4)
 
     name = Column(String)
     description = Column(Text, nullable = True)
