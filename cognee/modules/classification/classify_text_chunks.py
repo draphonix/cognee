@@ -8,7 +8,7 @@ from cognee.infrastructure.databases.vector import get_vector_engine, DataPoint
 from cognee.modules.data.processing.chunk_types.DocumentChunk import DocumentChunk
 from ..data.extraction.extract_categories import extract_categories
 
-async def classify_text_chunks(data_chunks: list[DocumentChunk], classification_model: Type[BaseModel]):
+async def chunk_naive_llm_classifier(data_chunks: list[DocumentChunk], classification_model: Type[BaseModel]):
     if len(data_chunks) == 0:
         return data_chunks
 
