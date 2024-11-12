@@ -5,8 +5,10 @@ from typing import Optional
 import pytest
 
 from cognee.infrastructure.engine import DataPoint
-from cognee.modules.graph.utils import (get_graph_from_model,
-                                        get_model_instance_from_graph)
+from cognee.modules.graph.utils import (
+    get_graph_from_model,
+    get_model_instance_from_graph,
+)
 
 EDGE_GROUND_TRUTH = (
     "boris",
@@ -89,7 +91,7 @@ class Person(DataPoint):
     _metadata: dict = dict(index_fields=["name"])
 
 
-def run_test_agains_ground_truth(
+def run_test_against_ground_truth(
     test_target_item_name, test_target_item, ground_truth_dict
 ):
     for key, ground_truth in ground_truth_dict.items():
@@ -132,11 +134,8 @@ def graph_outputs():
     )
     nodes, edges = get_graph_from_model(boris)
 
-    try:
-        car, person = nodes[0], nodes[1]
-        edge = edges[0]
-    except:
-        print(f"{nodes = }\n{edges = }")
+    car, person = nodes[0], nodes[1]
+    edge = edges[0]
 
     parsed_person = get_model_instance_from_graph(nodes, edges, "boris")
 
@@ -146,12 +145,12 @@ def graph_outputs():
 def test_extracted_person(graph_outputs):
     (_, person, _, _) = graph_outputs
 
-    run_test_agains_ground_truth("person", person, PERSON_GROUND_TRUTH)
+    run_test_against_ground_truth("person", person, PERSON_GROUND_TRUTH)
 
 
 def test_extracted_car(graph_outputs):
     (car, _, _, _) = graph_outputs
-    run_test_agains_ground_truth("car", car, CAR_GROUND_TRUTH)
+    run_test_against_ground_truth("car", car, CAR_GROUND_TRUTH)
 
 
 def test_extracted_edge(graph_outputs):
@@ -166,7 +165,7 @@ def test_extracted_edge(graph_outputs):
 
 def test_parsed_person(graph_outputs):
     (_, _, _, parsed_person) = graph_outputs
-    run_test_agains_ground_truth(
+    run_test_against_ground_truth(
         "parsed_person", parsed_person, PARSED_PERSON_GROUND_TRUTH
     )
-    run_test_agains_ground_truth("car", parsed_person.owns_car[0], CAR_GROUND_TRUTH)
+    run_test_against_ground_truth("car", parsed_person.owns_car[0], CAR_GROUND_TRUTH)
