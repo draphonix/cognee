@@ -12,7 +12,7 @@ from cognee.modules.retrieval.graph_completion_cot_retriever import GraphComplet
 
 class TestGraphCompletionRetriever:
     @pytest.mark.asyncio
-    async def test_graph_completion_context_simple(self):
+    async def test_graph_completion_cot_context_simple(self):
         system_directory_path = os.path.join(
             pathlib.Path(__file__).parent, ".cognee_system/test_graph_context"
         )
@@ -60,7 +60,7 @@ class TestGraphCompletionRetriever:
         )
 
     @pytest.mark.asyncio
-    async def test_graph_completion_context_complex(self):
+    async def test_graph_completion_cot_context_complex(self):
         system_directory_path = os.path.join(
             pathlib.Path(__file__).parent, ".cognee_system/test_graph_completion_context"
         )
@@ -139,7 +139,7 @@ class TestGraphCompletionRetriever:
         )
 
     @pytest.mark.asyncio
-    async def test_get_graph_completion_context_on_empty_graph(self):
+    async def test_get_graph_completion_cot_context_on_empty_graph(self):
         system_directory_path = os.path.join(
             pathlib.Path(__file__).parent, ".cognee_system/test_graph_completion_context"
         )
