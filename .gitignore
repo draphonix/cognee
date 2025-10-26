@@ -197,3 +197,9 @@ SWE-bench_testsample/
 
 # ChromaDB Data
 .chromadb_data/
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
