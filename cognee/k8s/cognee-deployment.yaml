@@ -1,0 +1,112 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cognee-api
+  namespace: cognee
+  labels:
+    app: cognee
+    component: api
+spec:
+  replicas: 1  # Start with 1 replica (Kuzu file-based limitations)
+  selector:
+    matchLabels:
+      app: cognee
+      component: api
+  template:
+    metadata:
+      labels:
+        app: cognee
+        component: api
+    spec:
+      containers:
+      # Main application container
+      - name: cognee-api
+        image: asia-southeast1-docker.pkg.dev/cognee-prod/cognee/cognee-backend:latest
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: cognee-db-secret
+              key: password
+        - name: OPENAI_API_KEY
+          value: "PLACEHOLDER_OPENAI_KEY"   # Will be updated after secrets are set
+        - name: LLM_API_KEY
+          value: "PLACEHOLDER_OPENAI_KEY"   # Cognee expects LLM_API_KEY, not OPENAI_API_KEY
+        - name: ANTHROPIC_API_KEY
+          value: "PLACEHOLDER_ANTHROPIC_KEY" # Will be updated after secrets are set
+        - name: DEFAULT_USER_EMAIL
+          value: "admin@cognee.com"         # Default admin email
+        - name: DEFAULT_USER_PASSWORD
+          value: "PLACEHOLDER_ADMIN_PASS"   # Will be updated after secrets are set
+        envFrom:
+        - configMapRef:
+            name: cognee-config
+        volumeMounts:
+        - name: kuzu-storage
+          mountPath: /data/system
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "1000m"
+
+
+      # PgBouncer sidecar
+      - name: pgbouncer
+        image: edoburu/pgbouncer:latest
+        ports:
+        - containerPort: 5432
+          name: pgbouncer
+        env:
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: cognee-config
+              key: PGBOUNCER_UPSTREAM_HOST
+        - name: DB_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: cognee-config
+              key: PGBOUNCER_UPSTREAM_PORT
+        - name: DB_USER
+          value: "cognee"
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: cognee-db-secret
+              key: password
+        - name: DB_NAME
+          value: "cognee_db"
+        - name: POOL_MODE
+          valueFrom:
+            configMapKeyRef:
+              name: cognee-config
+              key: PGBOUNCER_POOL_MODE
+        - name: DEFAULT_POOL_SIZE
+          valueFrom:
+            configMapKeyRef:
+              name: cognee-config
+              key: PGBOUNCER_DEFAULT_POOL_SIZE
+        - name: MAX_CLIENT_CONN
+          valueFrom:
+            configMapKeyRef:
+              name: cognee-config
+              key: PGBOUNCER_MAX_CLIENT_CONN
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        
+
+      volumes:
+      - name: kuzu-storage
+        persistentVolumeClaim:
+          claimName: cognee-kuzu-storage

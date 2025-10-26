@@ -1,0 +1,26 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Namespace for all resources
+namespace: cognee
+
+# Resources to include
+resources:
+  - namespace.yaml
+  - pvc.yaml
+  - configmap.yaml
+  - db-secret.yaml
+  - cognee-deployment.yaml
+  - service.yaml
+  - hpa.yaml
+  - pdb.yaml
+
+# Common labels
+commonLabels:
+  app: cognee
+  environment: prod
+
+# Image updates
+images:
+  - name: asia-southeast1-docker.pkg.dev/cognee-prod/cognee/cognee-backend
+    newTag: latest
