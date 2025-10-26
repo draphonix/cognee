@@ -1,0 +1,64 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cognee-config
+  namespace: cognee
+  labels:
+    app: cognee
+data:
+  # Environment
+  ENV: "prod"
+
+  # Database Configuration (Direct to Cloud SQL)
+  DB_PROVIDER: "postgres"
+  DB_HOST: "10.66.0.3"  # Cloud SQL private IP
+  DB_PORT: "5432"       # Direct database port
+  DB_NAME: "cognee_db"
+  DB_USERNAME: "cognee"
+
+  # PgBouncer Configuration
+  PGBOUNCER_POOL_MODE: "transaction"
+  PGBOUNCER_DEFAULT_POOL_SIZE: "25"
+  PGBOUNCER_MAX_CLIENT_CONN: "500"
+  PGBOUNCER_MAX_DB_CONNECTIONS: "100"
+  PGBOUNCER_UPSTREAM_HOST: "10.66.0.3"  # Cloud SQL private IP
+  PGBOUNCER_UPSTREAM_PORT: "5432"
+
+  # Vector Database (same as relational via direct connection)
+  VECTOR_DB_PROVIDER: "pgvector"
+  VECTOR_DB_HOST: "10.66.0.3"
+  VECTOR_DB_PORT: "5432"
+  VECTOR_DB_NAME: "cognee_db"
+
+  # Graph Database (Kuzu)
+  GRAPH_DATABASE_PROVIDER: "kuzu"
+  SYSTEM_ROOT_DIRECTORY: "/data/system"  # Persistent Disk mount
+
+  # File Storage (GCS recommended)
+  STORAGE_PROVIDER: "gcs"
+  GCS_BUCKET_NAME: "cognee-prod-files"
+  GCS_SIGNED_URL_EXPIRY: "3600"
+
+  # LLM Providers (will be overridden by secrets)
+  LLM_PROVIDER: "openai"
+
+  # Authentication
+  AUTH_TOKEN_COOKIE_NAME: "auth_token"
+
+  # CORS (Load Balancer IP)
+  CORS_ALLOWED_ORIGINS: "http://34.126.118.3"
+
+  # UI Configuration
+  UI_APP_URL: "http://34.126.118.3"
+
+  # Observability
+  LOG_LEVEL: "info"
+  LOG_FORMAT: "json"
+  OTEL_ENABLED: "true"
+  OTEL_EXPORTER_OTLP_ENDPOINT: "https://cloudtrace.googleapis.com"
+  OTEL_SERVICE_NAME: "cognee-api"
+  OTEL_SERVICE_VERSION: "latest"
+
+  # Resource Limits
+  MAX_CONCURRENT_REQUESTS: "100"
+  REQUEST_TIMEOUT_SECONDS: "30"

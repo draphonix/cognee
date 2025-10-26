@@ -1,0 +1,89 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pgbouncer
+  namespace: cognee
+  labels:
+    app: cognee
+    component: pgbouncer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cognee
+      component: pgbouncer
+  template:
+    metadata:
+      labels:
+        app: cognee
+        component: pgbouncer
+    spec:
+      containers:
+      - name: pgbouncer
+        image: edoburu/pgbouncer:latest
+        ports:
+        - containerPort: 6432
+          name: pgbouncer
+        env:
+        - name: PGBOUNCER_POOL_MODE
+          valueFrom:
+            configMapKeyRef:
+              name: cognee-config
+              key: PGBOUNCER_POOL_MODE
+        - name: PGBOUNCER_DEFAULT_POOL_SIZE
+          valueFrom:
+            configMapKeyRef:
+              name: cognee-config
+              key: PGBOUNCER_DEFAULT_POOL_SIZE
+        - name: PGBOUNCER_MAX_CLIENT_CONN
+          valueFrom:
+            configMapKeyRef:
+              name: cognee-config
+              key: PGBOUNCER_MAX_CLIENT_CONN
+        - name: PGBOUNCER_MAX_DB_CONNECTIONS
+          valueFrom:
+            configMapKeyRef:
+              name: cognee-config
+              key: PGBOUNCER_MAX_DB_CONNECTIONS
+        - name: PGBOUNCER_UPSTREAM_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: cognee-config
+              key: PGBOUNCER_UPSTREAM_HOST
+        - name: PGBOUNCER_UPSTREAM_PORT
+        valueFrom:
+        configMapKeyRef:
+        name: cognee-config
+        key: PGBOUNCER_UPSTREAM_PORT
+        - name: DB_PASSWORD
+        valueFrom:
+            secretKeyRef:
+              name: cognee-db-secret
+              key: password
+        envFrom:
+        - configMapRef:
+            name: cognee-config
+        volumeMounts: []  # No volumes needed for PgBouncer
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          exec:
+            command:
+            - /bin/sh
+            - -c
+            - exec /usr/bin/psql -h 127.0.0.1 -p 6432 -U cognee -d cognee_db -c "SELECT 1"
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          exec:
+            command:
+            - /bin/sh
+            - -c
+            - exec /usr/bin/psql -h 127.0.0.1 -p 6432 -U cognee -d cognee_db -c "SELECT 1"
+          initialDelaySeconds: 5
+          periodSeconds: 5

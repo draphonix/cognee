@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cognee"
+version = "0.1.0"
+dependencies = [
+    # Dependencies are handled by requirements.txt
+]
+
+[tool.setuptools]
+package_dir = {cognee = "."}
+packages = ["cognee"]

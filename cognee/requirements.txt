@@ -1,0 +1,43 @@
+# Core dependencies
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.0.0
+sqlalchemy>=2.0.0
+
+# Database
+psycopg2-binary>=2.9.0
+pgvector>=0.2.0
+
+# Async and utilities
+asyncio
+aiofiles
+
+# HTTP and networking
+httpx>=0.25.0
+requests
+
+# Data processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Graph processing (for Kuzu)
+networkx>=3.0
+
+# Authentication and security
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.0
+python-multipart>=0.0.6
+
+# Configuration and environment
+python-dotenv>=1.0.0
+
+# Logging and monitoring
+structlog>=23.0.0
+
+# Optional: Monitoring (commented out as they're optional)
+# sentry-sdk>=1.30.0
+# langfuse>=1.0.0
+
+# Development dependencies (for building)
+wheel
+setuptools

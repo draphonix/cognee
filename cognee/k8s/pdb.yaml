@@ -1,0 +1,14 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: cognee-api-pdb
+  namespace: cognee
+  labels:
+    app: cognee
+    component: api
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: cognee
+      component: api

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cognee-kuzu-storage
+  namespace: cognee
+  labels:
+    app: cognee
+    component: storage
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 100Gi
+  storageClassName: standard-rwo  # Standard RWO storage for GKE Autopilot

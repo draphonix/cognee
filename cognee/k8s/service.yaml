@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: cognee-api-service
+  namespace: cognee
+  labels:
+    app: cognee
+    component: api
+  annotations:
+    # L4 Load Balancer configuration
+    networking.gke.io/load-balancer-type: "External"
+spec:
+  type: LoadBalancer
+  selector:
+    app: cognee
+    component: api
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8000
+    protocol: TCP
+  loadBalancerSourceRanges:
+  - "118.70.129.253/32"  # Replace with your IP for access control
